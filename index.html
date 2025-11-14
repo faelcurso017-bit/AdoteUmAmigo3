@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Adote um Amigo - Início</title>
+  <link rel="stylesheet" href="css.css">
+
+  <style>
+    /* ===========================
+       ESTILOS GERAIS
+    ============================ */
+    
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    h1, h2 {
+      text-align: center;
+      color: #4a2f27;
+    }
+
+    p {
+      line-height: 1.6;
+      max-width: 800px;
+      margin: 0 auto;
+      font-size: 1.05em;
+      color: #5e463f;
+    }
+
+    header {
+      background-color: #9c9bdf;
+      color: white;
+      padding: 1px 0px;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    section {
+      padding: 40px 20px;
+      margin: 20px auto;
+      border-radius: 12px;
+      background-color: #fff9f5;
+      max-width: 1000px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+
+    section h2 {
+      color: #389355;
+      margin-bottom: 15px;
+    }
+
+    .imagens {
+      display: flex;
+      justify-content: center;
+      gap: 25px;
+      margin-top: 20px;
+    }
+
+    .imagens img {
+      width: 45%;
+      border-radius: 12px;
+      object-fit: cover;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 15px;
+      margin-top: 30px;
+    }
+
+    input, select, textarea {
+      width: 80%;
+      max-width: 500px;
+      padding: 12px;
+      border: 2px solid #6bda8e;
+      border-radius: 8px;
+      font-size: 1em;
+      outline: none;
+    }
+
+    textarea {
+      resize: none;
+      height: 80px;
+    }
+
+    input:focus, textarea:focus {
+      border-color: #389355;
+    }
+
+    .botao-interesse {
+      margin-top: 25px;
+      padding: 15px 35px;
+      font-size: 1.2em;
+      color: white;
+      background-color: #384093;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .botao-interesse:hover {
+      background-color: #110753;
+      transform: scale(1.05);
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 0.9em;
+      color: #5e463f;
+    }
+  </style>
+</head>
+
+  <header>
+    <h1>
+      <div class="imagens">
+      <img src="data:image/jpeg;base64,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" alt="Waguin">
+    </div>
+      ADOTE UM AMIGO <br> <p>Adote, não compre!</p></h1>  
+    
+    <p>
+    </div>
+
+    </p>
+    </div>
+
+    
+  </header>
+
+  <section>
+    <h2>Por que Adotar?</h2>
+    <p>
+      A adoção é um ato de compaixão e responsabilidade. Cada animal adotado representa uma vida resgatada das ruas, 
+      do abandono ou de situações de risco. Além de ganhar um amigo fiel, você ajuda a reduzir o número de animais sem lar 
+      e contribui para uma sociedade mais humana.
+    </p>
+
+    <div class="imagens">
+      <img src="https://tse1.mm.bing.net/th/id/OIP.bb5q4AXXvG7o5rz8BMkgNAHaHa" alt="Waguin">
+    </div>
+  </section>
+
+  <section>
+    <h2>Cadastre-se como Tutor</h2>
+    <p>
+      Preencha os campos abaixo para começarmos sua jornada como tutor responsável. Suas respostas ajudam a identificar o perfil ideal 
+      de adoção e conectar você ao animal certo.
+    </p>
+
+    <form>
+      <input type="text" placeholder="Nome completo" required>
+      <input type="email" placeholder="E-mail para contato" required>
+      <select required>
+        <option value="">Tipo de moradia</option>
+        <option value="casa">Casa com quintal</option>
+        <option value="apartamento">Apartamento</option>
+        <option value="sítio">Sítio ou chácara</option>
+      </select>
+      <textarea placeholder="Por que você quer adotar um animal?" required></textarea>
+    </form>
+
+    <!-- BOTÃO QUE REDIRECIONA PARA A SEGUNDA PÁGINA -->
+    <button class="botao-interesse" onclick="entrar()">TENHO INTERESSE</button>
+  </section>
+
+  <script>
+    // Efeito de transição suave antes de trocar de página
+    function entrar() {
+      document.body.style.animation = "fadeOut 0.8s ease-in forwards";
+      setTimeout(() => {
+        // 🔗 Muda para a página principal com os cards
+        window.location.href = "projeto.html";
+      }, 800);
+    }
+
+    // Animação de saída
+    const style = document.createElement("style");
+    style.innerHTML = `
+      @keyframes fadeOut {
+        from { opacity: 1; }
+        to { opacity: 0; }
+      }
+    `;
+    document.head.appendChild(style);
+  </script>
+
+<!-- ==============================
+     MODAL DE DETALHES DO ANIMAL
+================================= -->
+<div id="fundoModal" class="fundo-modal">
+  <div class="modal">
+    <button class="fechar" onclick="fecharModal()">X</button>
+    <h2 id="nomeModal"></h2>
+    <p id="descModal"></p>
+    <p><strong>Requisitos para adoção:</strong></p>
+    <ul>
+      <li>Ter mais de 18 anos</li>
+      <li>Comprovar moradia segura e estável</li>
+      <li>Amor e responsabilidade (Opcional) ter um Avião (Obrigatório)</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ==============================
+     JAVASCRIPT
+================================= -->
+<script>
+  // Modal de animais
+  function abrirModal(botao) {
+    var card = botao.closest(".card");
+    var nome = card.dataset.nome;
+    var idade = card.dataset.idade;
+    var especie = card.dataset.especie;
+    var desc = card.dataset.desc;
+
+    document.getElementById("nomeModal").innerText = nome + " (" + especie + ")";
+    document.getElementById("descModal").innerText = desc + " Idade: " + idade + ".";
+
+    document.getElementById("fundoModal").style.display = "flex";
+  }
+
+  function fecharModal() {
+    document.getElementById("fundoModal").style.display = "none";
+  }
+
+  document.getElementById("fundoModal").addEventListener("click", function(e){
+    if(e.target === this){ fecharModal(); }
+  });
+
+  // Modais de Sobre e Contato
+  function abrirCaixa(tipo) {
+    document.getElementById("caixa-" + tipo).style.display = "flex";
+  }
+
+  function fecharCaixa(tipo) {
+    document.getElementById("caixa-" + tipo).style.display = "none";
+  }
+
+  document.querySelectorAll('.fundo-modal').forEach(fundo => {
+    fundo.addEventListener('click', function(e) {
+      if (e.target === this) this.style.display = 'none';
+    });
+  });
+</script>
+
+</body>
+</html>
